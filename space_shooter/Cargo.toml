@@ -1,0 +1,47 @@
+[package]
+name = "space_shooter"
+version = "0.1.0"
+edition = "2024"
+description = "Bevy 0.20 2D Space Shooter - 10 iterasyonluk compound-effect sablonu"
+
+[dependencies]
+# Minimal feature set: 2D + UI + metin + asset. 3D/PBR/audio/glTF yok.
+# -> derleme suresi ve target/ disk kullanimi ciddi sekilde azalir.
+# "bevy_audio" 9. iterasyonda (ses) eklenecek.
+bevy = { version = "0.20.1", default-features = false, features = [
+    "std",
+    "bevy_asset",
+    "bevy_camera",
+    "bevy_color",
+    "bevy_core_pipeline",
+    "bevy_image",
+    "bevy_input_focus",
+    "bevy_log",
+    "bevy_render",
+    "bevy_sprite",
+    "bevy_sprite_render",
+    "bevy_state",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_ui_render",
+    "bevy_ui_widgets",
+    "bevy_picking",
+    "ui_picking",
+    "bevy_window",
+    "bevy_winit",
+    "default_font",
+    "keyboard",
+    "mouse",
+    "multi_threaded",
+    "png",
+    "x11",
+] }
+
+
+rand = "0.10.4"
+
+
+[profile.dev]
+# Storage tasrufu: incremental derleme verisini kucult
+incremental = true
+debug = 1
